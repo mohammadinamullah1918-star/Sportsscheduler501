@@ -1,0 +1,29 @@
+<%- include('partials/topbar') %>
+
+
+<div class="container mt-4">
+  <h2 class="mb-3 text-success"><i class="fas fa-user"></i> My Created Sessions</h2>
+  <div class="row g-4">
+    <% if(mySessions.length === 0){ %>
+      <p class="text-center text-muted">You haven’t created any sessions yet.</p>
+    <% } %>
+    <% mySessions.forEach(sess => { %>
+      <div class="col-md-4">
+        <div class="card shadow-sm border-0" style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color: white;">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-futbol"></i> <%= sess.sport.name %></h5>
+            <p class="card-text"><i class="fas fa-map-marker-alt"></i> <%= sess.venue %></p>
+            <p class="card-text"><i class="fas fa-clock"></i> <%= sess.dateTime.toLocaleString() %></p>
+            <p class="card-text"><i class="fas fa-users"></i> Players: <%= sess.players.length %> / <%= sess.requiredPlayers || '∞' %></p>
+            <% if(sess.status === 'cancelled'){ %>
+              <p class="text-warning"><i class="fas fa-ban"></i> Cancelled: <%= sess.cancellationReason %></p>
+            <% } %>
+            <a href="/sessions/<%= sess._id %>" class="btn btn-light btn-sm"><i class="fas fa-info-circle"></i> Details</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+

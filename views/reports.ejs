@@ -1,0 +1,66 @@
+<%- include('partials/topbar') %>
+
+<div class="container mt-4">
+
+  <h2 class="mb-4 text-primary"><i class="fas fa-chart-bar"></i> Reports & Statistics</h2>
+
+  <!-- Quick Stats -->
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div class="card text-white bg-primary mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fas fa-calendar-alt"></i> Total Sessions</h5>
+          <p class="card-text fs-3"><%= totalSessions %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-white bg-success mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fas fa-user"></i> My Created Sessions</h5>
+          <p class="card-text fs-3"><%= mySessions %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-white bg-warning mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fas fa-users"></i> Sessions I Joined</h5>
+          <p class="card-text fs-3"><%= joinedSessions %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter by Date -->
+  <form class="row mb-4" method="GET" action="/reports">
+    <div class="col-md-3">
+      <label class="form-label">From</label>
+      <input type="date" name="from" class="form-control" value="<%= from ? from.toISOString().split('T')[0] : '' %>">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">To</label>
+      <input type="date" name="to" class="form-control" value="<%= to ? to.toISOString().split('T')[0] : '' %>">
+    </div>
+    <div class="col-md-3 align-self-end">
+      <button type="submit" class="btn btn-primary"><i class="fas fa-filter"></i> Filter</button>
+    </div>
+  </form>
+
+  <!-- Popularity per Sport -->
+  <h4 class="mb-3"><i class="fas fa-trophy"></i> Players per Sport</h4>
+  <div class="row">
+    <% for(let sport in popMap) { %>
+      <div class="col-md-3 mb-3">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-gamepad"></i> <%= sport %></h5>
+            <p class="card-text fs-4"><%= popMap[sport] %> Players</p>
+          </div>
+        </div>
+      </div>
+    <% } %>
+  </div>
+
+</div>
+

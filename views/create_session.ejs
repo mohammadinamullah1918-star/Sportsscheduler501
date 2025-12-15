@@ -1,0 +1,40 @@
+<%- include('partials/topbar') %>
+
+<div class="container d-flex justify-content-center mt-4">
+  <div class="card shadow-lg p-4" style="width: 500px; background: linear-gradient(135deg, #4b6bc7 0%, #ffd200 100%); color: white; border-radius: 15px;">
+    <h3 class="text-center mb-4"><i class="fas fa-plus-circle"></i> Create Session</h3>
+    <form method="POST" action="/sessions">
+      <div class="mb-3">
+        <label class="form-label"><i class="fas fa-futbol"></i> Sport</label>
+        <select class="form-select" name="sportId" required>
+          <% sports.forEach(sport => { %>
+            <option value="<%= sport._id %>"><%= sport.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label"><i class="fas fa-users"></i> Existing Players (comma-separated)</label>
+        <input type="text" class="form-control" name="initialPlayerNames" placeholder="John, Jane, Bob">
+      </div>
+      <div class="mb-3">
+        <label class="form-label"><i class="fas fa-user-friends"></i> Additional Players Required</label>
+        <input type="number" class="form-control" name="requiredPlayers" min="0">
+      </div>
+      <div class="mb-3">
+        <label class="form-label"><i class="fas fa-clock"></i> Date</label>
+        <input type="date" class="form-control" name="date" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label"><i class="fas fa-clock"></i> Time</label>
+        <input type="time" class="form-control" name="time" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label"><i class="fas fa-map-marker-alt"></i> Venue</label>
+        <input type="text" class="form-control" name="venue" placeholder="Stadium/Field" required>
+      </div>
+      <button type="submit" class="btn btn-light w-100"><i class="fas fa-plus-circle"></i> Create Session</button>
+    </form>
+  </div>
+</div>
+
+

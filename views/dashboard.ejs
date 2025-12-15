@@ -1,0 +1,173 @@
+<%- include('partials/topbar') %>
+
+<div class="container mt-5">
+
+  <h2 class="mb-4 text-primary"><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+
+  <!-- Quick Stats -->
+  <div class="row mb-5">
+    <div class="col-md-4">
+      <div class="card text-white bg-primary shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title"><i class="fas fa-calendar-alt"></i> Total Sessions</h5>
+          <p class="card-text fs-2 fw-bold"><%= totalSessions %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-white bg-success shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title"><i class="fas fa-user"></i> My Created Sessions</h5>
+          <p class="card-text fs-2 fw-bold"><%= mySessions %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-white bg-warning shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title"><i class="fas fa-users"></i> Sessions I Joined</h5>
+          <p class="card-text fs-2 fw-bold"><%= joinedSessions %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activities Timeline -->
+  <h4 class="mb-3 text-secondary"><i class="fas fa-stream"></i> Recent Activities</h4>
+  <div class="timeline mb-5">
+    <% activities.forEach(act => {
+      let badgeClass = '';
+      let iconClass = 'fa-info-circle';
+      switch(act.type){
+        case 'joined':
+          badgeClass = 'bg-success';
+          iconClass = 'fa-users';
+          break;
+        case 'created':
+          badgeClass = 'bg-primary';
+          iconClass = 'fa-plus-circle';
+          break;
+        case 'cancelled':
+          badgeClass = 'bg-danger';
+          iconClass = 'fa-ban';
+          break;
+        default:
+          badgeClass = 'bg-secondary';
+          iconClass = 'fa-info-circle';
+      }
+    %>
+      <div class="timeline-item">
+        <div class="timeline-badge <%= badgeClass %> text-white">
+          <i class="fas <%= iconClass %>"></i>
+        </div>
+        <div class="timeline-content">
+          <strong><%= act.user?.name || 'Unknown User' %></strong>
+          <p class="mb-1"><%= act.message %></p>
+          <small class="text-muted"><i class="fas fa-clock"></i> <%= new Date(act.createdAt).toLocaleString() %></small>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+  <!-- Recent Sessions -->
+  <h4 class="mb-3 text-secondary"><i class="fas fa-list"></i> Recent Sessions</h4>
+  <div class="row mb-5">
+    <% latestSessions.forEach(sess => { %>
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm hover-card" style="background: linear-gradient(135deg, #6a11cb, #2575fc); color: white; border-radius: 12px;">
+          <div class="card-body">
+            <h5 class="card-title"><%= sess.sport?.name || 'No Sport' %></h5>
+            <p class="card-text"><i class="fas fa-map-marker-alt"></i> <%= sess.venue || 'N/A' %></p>
+            <p class="card-text"><i class="fas fa-calendar-day"></i> <%= new Date(sess.dateTime).toLocaleString() %></p>
+            <a href="/sessions/<%= sess._id %>" class="btn btn-light btn-sm">View Details</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+  <!-- Browse All Active Sessions -->
+  <h4 class="mb-3 text-secondary"><i class="fas fa-search"></i> Browse Sessions</h4>
+  <div class="row">
+    <% allSessions.forEach(sess => { %>
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm hover-card" style="background: linear-gradient(135deg, #ff416c, #ff4b2b); color: white; border-radius: 12px;">
+          <div class="card-body">
+            <h5 class="card-title"><%= sess.sport?.name || 'No Sport' %></h5>
+            <p class="card-text"><i class="fas fa-map-marker-alt"></i> <%= sess.venue || 'N/A' %></p>
+            <p class="card-text"><i class="fas fa-user"></i> Created by: <%= sess.createdBy?.name || 'Unknown' %></p>
+            <p class="card-text"><i class="fas fa-calendar-day"></i> <%= new Date(sess.dateTime).toLocaleString() %></p>
+            <a href="/sessions/<%= sess._id %>" class="btn btn-light btn-sm">View Details</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+</div>
+
+
+<style>
+/* Hover animation for session cards */
+.hover-card:hover {
+  transform: translateY(-7px);
+  transition: 0.3s;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* Timeline styling */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  width: 4px;
+  height: 100%;
+  background: #0d6efd;
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.timeline-badge {
+  position: absolute;
+  left: -22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.timeline-content {
+  background: #f8f9fa;
+  padding: 12px 16px;
+  border-radius: 8px;
+  width: 100%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.timeline-content:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.timeline-content p {
+  margin: 4px 0;
+}
+</style>

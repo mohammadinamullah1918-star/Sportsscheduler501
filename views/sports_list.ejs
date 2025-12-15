@@ -1,0 +1,22 @@
+<%- include('partials/topbar') %>
+
+<div class="container mt-4">
+  <h2 class="mb-4 text-success"><i class="fas fa-gamepad"></i> Sports</h2>
+
+  <div class="row">
+    <% sports.forEach(sport => { %>
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm" style="border-radius: 15px; background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%); color: white;">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-futbol"></i> <%= sport.name %></h5>
+            <p class="card-text"><%= sport.description || "No description available." %></p>
+            <% if(currentUser && currentUser.role === 'admin'){ %>
+              <a href="/sports/<%= sport._id %>/edit" class="btn btn-light btn-sm"><i class="fas fa-edit"></i> Edit</a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+

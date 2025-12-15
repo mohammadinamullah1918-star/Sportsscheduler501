@@ -1,0 +1,113 @@
+<%- include('partials/topbar') %>
+
+<div class="container mt-4">
+
+  <h2 class="mb-4 text-primary"><i class="fas fa-stream"></i> Recent Activities</h2>
+
+  <% if (!activities || activities.length === 0) { %>
+    <div class="alert alert-info shadow-sm">
+      <i class="fas fa-info-circle"></i> No recent activities.
+    </div>
+  <% } %>
+
+  <div class="timeline">
+    <% activities.forEach(act => {
+      let badgeClass = '';
+      let iconClass = 'fa-info-circle';
+      switch(act.type){
+        case 'joined':
+          badgeClass = 'bg-success';
+          iconClass = 'fa-users';
+          break;
+        case 'created':
+          badgeClass = 'bg-primary';
+          iconClass = 'fa-plus-circle';
+          break;
+        case 'cancelled':
+          badgeClass = 'bg-danger';
+          iconClass = 'fa-ban';
+          break;
+        default:
+          badgeClass = 'bg-secondary';
+          iconClass = 'fa-info-circle';
+      }
+    %>
+      <div class="timeline-item">
+        <div class="timeline-badge <%= badgeClass %> text-white">
+          <i class="fas <%= iconClass %>"></i>
+        </div>
+        <div class="timeline-content">
+          <strong><%= act.user ? act.user.name : 'Unknown User' %></strong>
+          <p class="mb-1"><%= act.message %></p>
+          <small class="text-muted"><i class="fas fa-clock"></i> <%= new Date(act.createdAt).toLocaleString() %></small>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+</div>
+
+<style>
+/* Timeline container */
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 40px;
+}
+
+/* Vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  width: 4px;
+  height: 100%;
+  background: #0d6efd;
+  border-radius: 2px;
+}
+
+/* Timeline items */
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Badge with icon */
+.timeline-badge {
+  position: absolute;
+  left: -22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Content box */
+.timeline-content {
+  background: #f8f9fa;
+  padding: 12px 16px;
+  border-radius: 8px;
+  width: 100%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.timeline-content:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.timeline-content p {
+  margin: 4px 0;
+}
+</style>
+
+
